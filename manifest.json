@@ -1,0 +1,47 @@
+{
+  "name": "runner-progress-tracker",
+  "version": "v1",
+  "description": "AI-powered running progress tracker with intelligent coaching and insights",
+  "services": [
+    {
+      "name": "web-frontend",
+      "type": "service",
+      "runtime": "node",
+      "path": ".",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/your-username/runner-progress-tracker"
+      },
+      "environment": {
+        "NODE_VERSION": "18",
+        "NEXT_PUBLIC_SITE_URL": "https://runner-tracker-raindrop.netlify.app"
+      },
+      "build": {
+        "command": "npm run build",
+        "output_directory": ".next"
+      },
+      "resources": {
+        "smartbucket": {
+          "name": "runner-tracker-bucket",
+          "description": "Store run data with semantic search capabilities"
+        },
+        "smartmemory": {
+          "name": "runner-tracker-memory", 
+          "description": "AI coaching conversations and running insights"
+        },
+        "smartsql": {
+          "name": "runner-tracker-db",
+          "description": "Goals, achievements, and structured running data"
+        }
+      }
+    }
+  ],
+  "deployment": {
+    "platform": "netlify",
+    "domain": "runner-tracker-raindrop.netlify.app",
+    "hooks": {
+      "pre_build": "npm install",
+      "post_build": "echo 'Build completed successfully'"
+    }
+  }
+}
